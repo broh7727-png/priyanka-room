@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7dce7">
+<meta name="description" content="A cozy little room made with love for Priyanka.">
+<title>Priyanka’s Room ♡</title>
+<style>
+:root{--bg1:#fff;--bg2:#f7dce7;--ink:#57394b;--head:#8e5471;--soft:#80566d;--btn:#8c4d69;--btn2:#713c55;--card:#ffffffc0;--wall:#fbe3ec;--wall2:#f6cfdd;--floor:#d9a98a;--floor2:#c69274;--rug:#f2a9c0;--frame:#fff8f6;--edge:#b98068}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at top,var(--bg1) 0,var(--bg2) 100%);background-color:var(--bg2);overflow-x:hidden}
+main{max-width:600px;margin:auto;padding:22px 16px 56px;text-align:center;position:relative;z-index:1}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--soft)}
+h1{font-size:clamp(44px,12vw,76px);font-weight:400;margin:10px 0 4px;color:var(--head)}
+h2{font-weight:400;color:var(--head);margin:0 0 8px}
+.sub{font-style:italic;font-size:18px;color:var(--soft)}
+.small{font:13px Arial,sans-serif;color:var(--soft);line-height:1.6}
+.msg{font-size:18px;line-height:1.8}
+.card{background:var(--card);border:1px solid #ffffff55;box-shadow:0 14px 40px #a76d8624;border-radius:24px;padding:22px;margin:22px auto;backdrop-filter:blur(8px)}
+button{border:0;border-radius:999px;padding:11px 18px;background:var(--btn);color:#fff;font:14px Arial,sans-serif;cursor:pointer;margin:5px}
+button:hover{background:var(--btn2)}
+button:focus-visible{outline:3px solid var(--head);outline-offset:3px}
+button.ghost{background:transparent;color:var(--head);border:1px solid var(--soft)}
+input[type=file]{display:none}
+.room{border-radius:26px;overflow:hidden;box-shadow:0 18px 50px #a76d8633;margin:22px 0 10px;border:3px solid var(--edge)}
+.wall{background:linear-gradient(var(--wall),var(--wall2));padding:18px 14px 20px;position:relative}
+.lights{font-size:18px;letter-spacing:6px;white-space:nowrap;overflow:hidden;margin-bottom:12px}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:420px;margin:auto}
+.frame{aspect-ratio:1;padding:8px;background:var(--frame);border:3px solid var(--edge);border-radius:6px;box-shadow:3px 5px 10px #0003;cursor:pointer;display:grid;place-items:center;font-size:30px;color:var(--soft);overflow:hidden;margin:0}
+.frame:nth-child(odd){transform:rotate(-1.5deg)}.frame:nth-child(even){transform:rotate(1.5deg)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.frame span{font:11px Arial,sans-serif;display:block;margin-top:4px}
+.floor{background:linear-gradient(var(--floor),var(--floor2));padding:16px 14px 18px;display:flex;align-items:center;justify-content:center;gap:18px;border-top:6px solid var(--edge);position:relative}
+.rug{position:absolute;inset:12px 8%;background:var(--rug);border-radius:50%;opacity:.55}
+.deck{position:relative;width:150px;height:130px;background:#8a5a46;border-radius:12px;box-shadow:0 8px 14px #0004;display:grid;place-items:center}
+.vinyl{width:106px;height:106px;border-radius:50%;background:radial-gradient(circle,#f5b8cc 0 16%,#222 17% 100%);border:2px solid #000;box-shadow:inset 0 0 0 8px #333,inset 0 0 0 9px #555}
+.vinyl.spin{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plant{font-size:54px}
+.ctl{margin-top:6px}
+.song{font:13px Arial,sans-serif;color:var(--soft);margin:6px 0 0;min-height:18px;word-break:break-word}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-30px;animation:rise linear forwards;opacity:.6;color:var(--head)}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+#lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:20px;border:0;background:transparent;flex-direction:column;align-items:center;justify-content:center;z-index:9}
+#lb[open]{display:flex}
+#lb::backdrop{background:#000c}
+#lb img{max-width:100%;max-height:70vh;border-radius:8px}
+footer{font:12px Arial,sans-serif;color:var(--soft);margin-top:30px}
+@media(prefers-reduced-motion:reduce){.vinyl.spin,.heart{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+  <div class="kicker">a little room made with love</div>
+  <h1>Priyanka</h1>
+  <div class="sub">Welcome to your cozy room ✿</div>
+
+  <div class="room">
+    <div class="wall">
+      <div class="lights" aria-hidden="true">💡✨💡✨💡✨💡✨💡✨💡✨</div>
+      <div class="frames" id="frames"></div>
+    </div>
+    <div class="floor">
+      <div class="rug" aria-hidden="true"></div>
+      <div class="plant" style="position:relative" aria-hidden="true">🪴</div>
+      <div class="deck" style="position:relative" aria-hidden="true"><div class="vinyl" id="vinyl"></div></div>
+      <div class="plant" style="position:relative" aria-hidden="true">🧸</div>
+    </div>
+  </div>
+  <p class="small">Tap a frame to hang a photo on your wall. Everything you add stays saved on this device.</p>
+  <button id="addAll" type="button">＋ Add photos</button>
+
+  <section class="card">
+    <h2>Your record player</h2>
+    <div class="ctl">
+      <button id="choose" type="button">♫ Choose a song</button>
+      <button id="play" class="ghost" type="button" disabled>▶ Play</button>
+    </div>
+    <p class="song" id="songName" aria-live="polite">No song chosen yet</p>
+    <audio id="player" loop></audio>
+  </section>
+
+  <section class="card">
+    <div style="font-size:36px" aria-hidden="true">💗</div>
+    <p class="msg">Dear Priyanka,<br>You make ordinary moments feel special. May your days be filled with laughter, gentle surprises, beautiful memories, and all the happiness you deserve. Keep being wonderfully you. ♡</p>
+    <button id="sur" type="button">Open your little surprise ♡</button>
+    <p id="surprise" class="msg" role="status" hidden>Sending you a pocketful of sunshine, a thousand smiles, and a big sisterly-sized dose of love! 🌸</p>
+  </section>
+  <footer>Made especially for Priyanka · with love ♡</footer>
+</main>
+
+<dialog id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><div><button id="lbChange" type="button">Change photo</button><button id="lbRemove" class="ghost" type="button" style="color:#fff;border-color:#fff">Remove</button><button id="lbClose" type="button">Close</button></div></dialog>
+<input id="fPhoto" type="file" accept="image/*" aria-label="Choose a photo">
+<input id="fMulti" type="file" accept="image/*" multiple aria-label="Choose multiple photos">
+<input id="fSong" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac" aria-label="Choose an audio file">
+
+<script>
+const N=4,$=id=>document.getElementById(id);
+const mem={};let dbp=null;
+function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('priyanka-room',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
+async function kvGet(k){try{const d=await db();return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return mem[k]}}
+async function kvSet(k,v){mem[k]=v;try{const d=await db();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+async function kvDel(k){delete mem[k];try{const d=await db();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+
+const photos=Array(N).fill(null);let target=0;
+const framesEl=$('frames');
+function render(){
+  framesEl.innerHTML='';
+  photos.forEach((b,i)=>{
+    const f=document.createElement('button');f.className='frame';f.type='button';f.setAttribute('aria-label',b?'Open photo '+(i+1):'Add photo to frame '+(i+1));
+    if(b){const im=document.createElement('img');im.alt='Memory photo '+(i+1);im.src=b.url;f.appendChild(im)}
+    else{f.innerHTML='<div aria-hidden="true">🌷<span>Tap to add</span></div>'}
+    f.onclick=()=>{target=i;if(b)openLb(i);else $('fPhoto').click()};
+    framesEl.appendChild(f);
+  });
+}
+function setPhoto(i,blob){if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]={blob,url:URL.createObjectURL(blob)};kvSet('photo'+i,blob)}
+$('fPhoto').onchange=e=>{const f=e.target.files[0];if(f){setPhoto(target,f);render()}e.target.value=''};
+$('addAll').onclick=()=>$('fMulti').click();
+$('fMulti').onchange=e=>{
+  const files=[...e.target.files];
+  for(const f of files){let i=photos.findIndex(p=>!p);if(i<0)break;setPhoto(i,f)}
+  render();e.target.value='';
+};
+function openLb(i){target=i;$('lbImg').src=photos[i].url;$('lbImg').alt='Photo '+(i+1);$('lb').showModal();$('lbClose').focus()}
+$('lbClose').onclick=()=>$('lb').close();
+$('lbChange').onclick=()=>{$('lb').close();$('fPhoto').click()};
+$('lbRemove').onclick=()=>{if(photos[target])URL.revokeObjectURL(photos[target].url);photos[target]=null;kvDel('photo'+target);$('lb').close();render();framesEl.children[target].focus()};
+
+const au=$('player'),playBtn=$('play'),vinyl=$('vinyl');let songUrl=null;
+function loadSong(blob,name){
+  if(songUrl)URL.revokeObjectURL(songUrl);
+  songUrl=URL.createObjectURL(blob);au.src=songUrl;
+  $('songName').textContent='♫ '+name;playBtn.disabled=false;sync();
+}
+function sync(){const on=!au.paused;playBtn.textContent=on?'❚❚ Pause':'▶ Play';vinyl.classList.toggle('spin',on)}
+$('choose').onclick=()=>$('fSong').click();
+$('fSong').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  kvSet('song',f);kvSet('songName',f.name);loadSong(f,f.name);
+  au.play().catch(()=>{});e.target.value='';
+};
+playBtn.onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+['play','pause','ended'].forEach(ev=>au.addEventListener(ev,sync));
+
+$('sur').onclick=()=>{$('surprise').hidden=false};
+const hs=$('hearts');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{const e=document.createElement('div');e.className='heart';e.textContent=['♡','♥','✿'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*16)+'px';e.style.animationDuration=(7+Math.random()*6)+'s';hs.appendChild(e);setTimeout(()=>e.remove(),14000)},900);
+}
+
+(async()=>{
+  for(let i=0;i<N;i++){const b=await kvGet('photo'+i);if(b)photos[i]={blob:b,url:URL.createObjectURL(b)}}
+  render();
+  const s=await kvGet('song');if(s)loadSong(s,(await kvGet('songName'))||'Your song');
+})();
+render();
+</script>
+</body>
+</html>
